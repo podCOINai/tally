@@ -1,0 +1,14 @@
+// Cloudflare deploy settings for TallyJibe.
+// The app is static: it runs entirely in the visitor's browser, so the Worker only serves files.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tallyjibe",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  // Attaches tallyjibe.app on each deploy. Cloudflare creates the DNS record and certificate.
+  // Remove any existing DNS records for tallyjibe.app first, or the attach will fail.
+  "routes": [{ "pattern": "tallyjibe.app", "custom_domain": true }]
+}
