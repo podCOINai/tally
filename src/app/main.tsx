@@ -17,7 +17,9 @@ createRoot(document.getElementById('root')!).render(
 );
 
 // Offline play after the first visit.
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
+// Only on TallyJibe's own sites; previews elsewhere may not allow a service worker.
+const ownSite = /(^|\.)tallyjibe\.(app|com)$|\.workers\.dev$|^localhost$|^127\.0\.0\.1$/.test(window.location.hostname);
+if ('serviceWorker' in navigator && import.meta.env.PROD && ownSite) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {
       /* offline support is optional */

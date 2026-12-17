@@ -41,7 +41,7 @@ export function generateProposals(w: World): Proposal[] {
       advisor: 'The Minister',
       title: 'Open a state loan agency',
       basis: 'Wang Mang’s reform, 9 AD',
-      why: `${lastYear.funeralLoans} families borrowed for funerals last year, most from private lenders at 4% a month or more. The agency lends for funerals and emergencies interest-free for 90 days, then at 10% a year, from a fund of ${w.params.agencyCapital.toLocaleString()} bushels.`,
+      why: `${lastYear.funeralLoans > 0 ? `${lastYear.funeralLoans === 1 ? 'One family' : `${lastYear.funeralLoans} families`} borrowed for funerals last year, most from private lenders at 4% a month or more.` : 'Families who borrow for funerals and emergencies pay private lenders 4% a month or more.'} The agency lends for funerals and emergencies interest-free for 90 days, then at 10% a year, from a fund of ${w.params.agencyCapital.toLocaleString()} bushels.`,
       action: { type: 'levers', changes: { stateLoanAgency: true } },
       opposing: {
         advisor: 'The Lender',
