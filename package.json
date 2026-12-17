@@ -1,0 +1,36 @@
+{
+  "name": "tallyjibe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TallyJibe: a debt and credit simulator guided by the 2026 AI Bill of Rights.",
+  "license": "GPL-3.0-only",
+  "author": "Loud Feed Inc. DBA podCOINai",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "calibrate": "vite-node scripts/calibrate.ts",
+    "compare": "vite-node scripts/compare.ts",
+    "deploy": "npm run build && wrangler deploy",
+    "deploy:dry-run": "npm run build && wrangler deploy --dry-run"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.0.0",
+    "@fontsource/poppins": "^5.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "typescript": "^5.6.0",
+    "vite": "^5.4.0",
+    "vite-node": "^2.1.0",
+    "vitest": "^2.1.0",
+    "wrangler": "^4.0.0"
+  }
+}
